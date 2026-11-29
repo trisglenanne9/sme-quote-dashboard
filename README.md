@@ -9,7 +9,7 @@ Building the tables was the easy part. This page explains **how the pieces fit t
 | | |
 |---|---|
 | 🖱️ **[Try the demo](https://trisglenanne9.github.io/sme-quote-dashboard/)** | the real dashboard with made-up data, in your browser, no login |
-| ▶️ **[Watch the 1-minute video](https://trisglenanne9.github.io/sme-quote-dashboard/video.mp4)** | the daily work, chapter by chapter, with voiceover |
+| ▶️ **[Watch the 2-minute video](https://trisglenanne9.github.io/sme-quote-dashboard/video.mp4)** | where the data comes from, a live refresh from Excel, then the daily work, with voiceover and captions |
 | 📘 **[User guide](docs/GUIDE.md)** | every tab, filter and definition |
 | 🛠️ **[Technical architecture](docs/ARCHITECTURE.md)** | the same design in developer detail |
 
@@ -53,9 +53,9 @@ The weekly sign-back numbers, billing and collections lived in one shared Excel 
 
 ## See it working
 
-[![The walkthrough video: six chapters of the daily work](docs/video/poster.png)](https://trisglenanne9.github.io/sme-quote-dashboard/video.mp4)
+[![The walkthrough video: the data sources, a live refresh from Excel, then the daily work](docs/video/poster.png)](https://trisglenanne9.github.io/sme-quote-dashboard/video.mp4)
 
-*The 1-minute walkthrough, with voiceover: this week against target · who signed back what · what's in the pipeline · which quotes to chase · billing, receivables and collections · fresh numbers on demand.* If the player doesn't open, [download the video](docs/video/sme-quote-dashboard.mp4) (MP4, 3 MB).
+*The 2-minute walkthrough, with voiceover and captions: where the figures come from · a quote signed back in Excel, then Refresh, and the week's total moves · this week against target · who signed back what · what's in the pipeline · which quotes to chase · billing, receivables and collections.* If the player doesn't open, [download the video](docs/video/sme-quote-dashboard.mp4) (MP4, 8 MB).
 
 ![Drilling into the pipeline: every number opens the quotes behind it](docs/images/demo.gif)
 
