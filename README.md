@@ -15,7 +15,7 @@ Building the tables was the easy part. This page explains **how the pieces fit t
 
 ## How it works
 
-![How the SME Quote Dashboard is built: sales and finance keep their Excel files on SharePoint; when anyone presses Refresh now, Azure Functions pulls every file read-only, runs the workbook's 16 steps rewritten in Python and saves one private data file in Azure Storage; staff log in to an Azure Static Web App with their company account and the page reads the figures through a one-hour pass; everything stays inside the firm's own Microsoft 365 and Azure](docs/images/architecture-overview.svg)
+![How the SME Quote Dashboard is built: the team's Excel files on SharePoint, an Azure engine that runs when someone presses Refresh, private storage, and a website staff open with their company login](docs/images/architecture-overview.svg)
 
 <sub>The diagram plays the story in 8 steps; the caption at the top right says what is happening. Icons: Microsoft's Azure architecture icons and the Excel and SharePoint product icons.</sub>
 
