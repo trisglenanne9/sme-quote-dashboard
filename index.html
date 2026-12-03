@@ -599,11 +599,11 @@ const FORMULAS = {
     'Deduped by <code>ENTITY QUOTE</code> so each quote contributes once',
   ],
   quotation_pivot: [
-    'Shows every quote in the master quote register, organised by <strong>Entity</strong> &rarr; <strong>Agent &mdash; Entity</strong> (the agent\'s assigned BU, e.g. <em>COE-BD</em>, <em>BD</em>, <em>CM</em>) &rarr; individual quote details.',
+    'Shows every quote in the master quote register, organised by <strong>Entity</strong> &rarr; <strong>Agent &mdash; Entity</strong> (the agent\'s assigned BU, e.g. <em>Unit A</em>, <em>Unit B</em>, <em>Unit C</em>) &rarr; individual quote details.',
     'Default view: <strong>Branch = COE</strong>, <strong>State = Accepted</strong>. These mirror what the Excel Quotation pivot shows by default. Change either dropdown to see other branches or quote states.',
     '<strong>Qty</strong> counts task lines, not unique quotes &mdash; a quote with 5 tasks contributes 5 to Qty. This matches the Excel pivot\'s row count behaviour.',
     '<strong>Quote Amount</strong> = sum of task amounts. <strong>Total SBD Value</strong> = annualised value (monthly fees &times; 12, quarterly &times; 4, etc.), shown only on the first task row per quote so totals don\'t double-count.',
-    'If an entity\'s only Agent &mdash; Entity value is blank (no agent assigned in the lookup), the empty sub-row is hidden &mdash; expanding the entity shows the quotes directly. Real sub-groups (COE-BD, BD, CM, etc.) always appear when expanded.',
+    'If an entity\'s only Agent &mdash; Entity value is blank (no agent assigned in the lookup), the empty sub-row is hidden &mdash; expanding the entity shows the quotes directly. Real sub-groups (Unit A, BD, CM, etc.) always appear when expanded.',
     'Click any <strong>Qty</strong>, <strong>Quote Amount</strong>, or <strong>Total SBD Value</strong> cell to drill into the underlying quotes.',
   ],
   quote_state_dist: [
