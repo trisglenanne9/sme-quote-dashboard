@@ -53,7 +53,7 @@ The weekly sign-back numbers, billing and collections lived in one shared Excel 
 
 ## See it working
 
-[![Cover: A workbook only one person could update, now one click for everyone. Click to watch the 1:25 walkthrough.](docs/images/video-cover.png)](https://trisglenanne9.github.io/sme-quote-dashboard/video.mp4)
+[![Cover: Same Excel files. No manual refresh. Click to watch the 1:25 walkthrough.](docs/images/video-cover.png)](https://trisglenanne9.github.io/sme-quote-dashboard/video.mp4)
 
 🎬 **[Watch the 1:25 walkthrough](https://trisglenanne9.github.io/sme-quote-dashboard/video.mp4)** (narrated, with captions): the problem, the approach, then how it is built and hosted on Azure, and a quote accepted, a Refresh and the week's total rising. Every number is made up.
 

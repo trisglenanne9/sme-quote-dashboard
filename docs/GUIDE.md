@@ -1,6 +1,6 @@
 # User guide
 
-> All names, figures and screenshots in this repository are made up. The demo uses five fictional companies (NW&CO, NWCOE, NWTC, LEDGERLY, TRUEPAY) and fictional clients and agents.
+> All names, figures and screenshots in this repository are made up. The demo uses five fictional companies (Company A to Company E) and fictional clients and agents.
 
 ## 1. Who uses it and for what
 
