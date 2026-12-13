@@ -420,7 +420,7 @@
     <div id="view-quotation" class="view">
       <div class="card">
         <h2>Quotation (Pivot) <span style="font-size: 14px;" id="qt-info-anchor"></span></h2>
-        <p class="desc">All quotes grouped by <strong>Entity</strong> &rarr; <strong>Agent &mdash; Entity</strong> &rarr; quote details &mdash; mirrors the Excel Quotation pivot sheet. <strong>Qty</strong> counts each task line (a quote with 5 tasks contributes 5). Branch defaults to <strong>COE</strong> and State defaults to <strong>Accepted</strong> to mirror Excel's default view — switch State to Draft / Issued / Cancel to see other pipeline stages. <strong>Click a row to expand or collapse</strong>; click any Qty / Quote Amount / SBD Value cell to drill into the underlying quotes.</p>
+        <p class="desc">All quotes grouped by <strong>Entity</strong> &rarr; <strong>Agent &mdash; Entity</strong> &rarr; quote details &mdash; mirrors the Excel Quotation pivot sheet. <strong>Qty</strong> counts each task line (a quote with 5 tasks contributes 5). Branch defaults to <strong>MAIN</strong> and State defaults to <strong>Accepted</strong> to mirror Excel's default view — switch State to Draft / Issued / Cancel to see other pipeline stages. <strong>Click a row to expand or collapse</strong>; click any Qty / Quote Amount / SBD Value cell to drill into the underlying quotes.</p>
         <div class="pivot-filters">
           <label>Branch<select id="qt-filter-branch"><option value="">(All)</option></select></label>
           <label>WK (Quote)<select id="qt-filter-week"><option value="">(All)</option></select></label>
@@ -600,7 +600,7 @@ const FORMULAS = {
   ],
   quotation_pivot: [
     'Shows every quote in the master quote register, organised by <strong>Entity</strong> &rarr; <strong>Agent &mdash; Entity</strong> (the agent\'s assigned BU, e.g. <em>Unit A</em>, <em>Unit B</em>, <em>Unit C</em>) &rarr; individual quote details.',
-    'Default view: <strong>Branch = COE</strong>, <strong>State = Accepted</strong>. These mirror what the Excel Quotation pivot shows by default. Change either dropdown to see other branches or quote states.',
+    'Default view: <strong>Branch = MAIN</strong>, <strong>State = Accepted</strong>. These mirror what the Excel Quotation pivot shows by default. Change either dropdown to see other branches or quote states.',
     '<strong>Qty</strong> counts task lines, not unique quotes &mdash; a quote with 5 tasks contributes 5 to Qty. This matches the Excel pivot\'s row count behaviour.',
     '<strong>Quote Amount</strong> = sum of task amounts. <strong>Total SBD Value</strong> = annualised value (monthly fees &times; 12, quarterly &times; 4, etc.), shown only on the first task row per quote so totals don\'t double-count.',
     'If an entity\'s only Agent &mdash; Entity value is blank (no agent assigned in the lookup), the empty sub-row is hidden &mdash; expanding the entity shows the quotes directly. Real sub-groups (Unit A, BD, CM, etc.) always appear when expanded.',
@@ -989,7 +989,7 @@ function buildCharts() {
       datasets: [{ label: 'Quote Value (RM)', data: Object.values(entityTotals), backgroundColor: '#2E75B6' }] },
     options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
   });
-  const STATE_DIST_BRANCHES = ['COE', 'TA'];
+  const STATE_DIST_BRANCHES = ['MAIN', 'TA'];
   const stateTargetYear = parseInt(
     (DATA.daily_signed_back && DATA.daily_signed_back.target_year) || '2026', 10
   );
@@ -2395,8 +2395,8 @@ function setupQuotationFilters() {
   }
   const branchSel = document.getElementById('qt-filter-branch');
   if (branchSel) {
-    const hasCoe = Array.from(branchSel.options).some(o => o.value === 'COE');
-    if (hasCoe) branchSel.value = 'COE';
+    const hasMain = Array.from(branchSel.options).some(o => o.value === 'MAIN');
+    if (hasMain) branchSel.value = 'MAIN';
   }
 }
 
@@ -2487,7 +2487,7 @@ function rebuildQuotationPivot() {
 
   let totalQty = 0, totalAmt = 0, totalSbd = 0;
   let html = '<thead><tr>' +
-    '<th class="row-label" style="min-width:220px;" title="ENTITY: the booking entity (NW&CO, NWCOE, NWTC, etc.)">Entity</th>' +
+    '<th class="row-label" style="min-width:220px;" title="ENTITY: the booking entity (Company A, Company B, Company C, etc.)">Entity</th>' +
     '<th class="row-label" title="AGENT NAME: the agent who owns the quote">Agent</th>' +
     '<th class="row-label" title="[QUOTE] NUMBER: the unique quote ID (e.g. Q002282, Q002282/1 = revision 1)">Quote No.</th>' +
     '<th class="row-label" title="[QUOTE] DATE: the date the quote was issued">Quote Date</th>' +
@@ -2606,7 +2606,7 @@ function resetQuotationFilters() {
   $('#qt-filter-week').val('').trigger('change').select2('close');
 
   const branchSel = document.getElementById('qt-filter-branch');
-  const branchVal = branchSel && Array.from(branchSel.options).some(o => o.value === 'COE') ? 'COE' : '';
+  const branchVal = branchSel && Array.from(branchSel.options).some(o => o.value === 'MAIN') ? 'MAIN' : '';
   $('#qt-filter-branch').val(branchVal).trigger('change').select2('close');
 
   const stateSel = document.getElementById('qt-filter-state');
