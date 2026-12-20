@@ -1,4 +1,4 @@
-# SME Quote Dashboard: quotes, sign-backs and billing for a five-company advisory group, built inside Microsoft 365 and Azure
+# SME Quote Dashboard: quotes, accepted work and billing for a five-company advisory group, built inside Microsoft 365 and Azure
 
 The sales and finance teams of a Malaysian accounting and advisory group use it to see, every day, which quotes went out, which came back signed, whether the week is on target, and what has been billed and collected across all five of the group's companies. It replaced a shared Excel workbook that only one person could refresh.
 
@@ -21,7 +21,7 @@ Building the tables was the easy part. This page explains **how the pieces fit t
 
 ## The problem it solves
 
-The weekly sign-back numbers, billing and collections lived in one shared Excel workbook, fed by about 15 files: the quote master, three lead trackers, invoices from five companies, resignation lists and a collections record. **Only one person could refresh it.** Every refresh was manual: gather the latest source files, run 16 chained Power Query steps, wait, then save and share the result. It was slow, and everyone else saw whatever copy was last saved.
+The weekly count of accepted quotes, billing and collections lived in one shared Excel workbook, fed by about 15 files: the quote master, three lead trackers, invoices from five companies, resignation lists and a collections record. **Only one person could refresh it.** Every refresh was manual: gather the latest source files, run 16 chained Power Query steps, wait, then save and share the result. It was slow, and everyone else saw whatever copy was last saved.
 
 | | Before: the shared workbook | After: the dashboard |
 |---|---|---|
@@ -48,7 +48,7 @@ The weekly sign-back numbers, billing and collections lived in one shared Excel 
 
 - **Matched against the workbook.** A local run of the full pipeline lists every row and column that differs from the workbook's own output. Billing reconciles to the cent, and the Quote & Billing table keeps the workbook's 57 columns in the same order.
 - **Every mismatch is written up.** Each one records the symptom, the cause and the fix. One tab once showed 812 quotes against the workbook's 805, because it read a table before duplicates were removed instead of the one the workbook's pivot actually uses.
-- **Tested on every change.** Automatic tests with synthetic data cover the trickiest rules (yearly contract value, carry-forward value, the weekly signed-back column), and a check stops any change that would silently break one tab's code.
+- **Tested on every change.** Automatic tests with synthetic data cover the trickiest rules (yearly contract value, carry-forward value, the weekly accepted-quotes column), and a check stops any change that would silently break one tab's code.
 - **Shows its age.** The header shows when the figures were last refreshed. If a refresh fails, the previous figures stay on screen and the person who pressed Refresh is told why; a half-finished file is never saved.
 
 ## See it working
@@ -61,8 +61,8 @@ The weekly sign-back numbers, billing and collections lived in one shared Excel 
 
 ### What it shows
 
-- **Daily Signed Back:** what was signed back today and this week, by company and department, against the weekly target.
-- **Signed Back:** which quotes came back, who brought them in, how fast they converted, and what they are worth a year.
+- **Daily Signed Back:** the quotes clients accepted today and this week, by company and department, against the weekly target.
+- **Signed Back:** which quotes clients accepted, who brought them in, how fast they were accepted, and what they are worth a year.
 - **Quotation:** what is in the pipeline, by company and agent, at each stage: Draft, Issued, Accepted, Cancelled.
 - **High/Low Pivot:** how likely each open quote is to close, by service, agent and client, so the team knows whom to chase.
 - **Receivables, Collections, Quote & Billing:** every invoice, payment and billing line behind the figures, searchable and exportable.
@@ -71,8 +71,8 @@ The weekly sign-back numbers, billing and collections lived in one shared Excel 
 
 <table>
 <tr>
-<td width="50%"><b>This week against target</b>: signed back so far, the target and the shortfall; open a company to see its departments<br><img src="docs/images/01-week-against-target.png" alt="This week against target"></td>
-<td width="50%"><b>Who signed back what</b>: every signed-back quote by service and agent, with conversion days and yearly value<br><img src="docs/images/02-signed-back.png" alt="Signed back quotes"></td>
+<td width="50%"><b>This week against target</b>: accepted so far, the target and the shortfall; open a company to see its departments<br><img src="docs/images/01-week-against-target.png" alt="This week against target"></td>
+<td width="50%"><b>Who accepted what</b>: every accepted quote by service and agent, with days to accept and yearly value<br><img src="docs/images/02-signed-back.png" alt="Accepted quotes"></td>
 </tr>
 <tr>
 <td colspan="2"><b>What's in the pipeline</b>: quotes by company, with amounts and yearly value<br><img src="docs/images/03-pipeline-by-entity.png" alt="Pipeline by company"></td>
